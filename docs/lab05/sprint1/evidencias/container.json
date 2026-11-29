@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "http": 200,
+  "cookieSeguro": true,
+  "javaUid": "10001",
+  "persistenciaAposReinicio": true
+}

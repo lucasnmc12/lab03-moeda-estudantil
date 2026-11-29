@@ -9,3 +9,4 @@ dados/
 .build/
 __pycache__/
 *.py[cod]
+.railway/node_modules/

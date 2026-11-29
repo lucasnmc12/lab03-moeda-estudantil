@@ -1,0 +1,90 @@
+Sprint I
+Vencimento Segunda-feira por 23:59 Pontos 10
+Sprint 1 (Lab05S01)
+Sistema de Moeda Estudantil (Release 3) - Versão Final
+
+Informação	Valor
+Sprint	Lab05S01
+Valor	10,0 pontos
+Entregáveis	Diagrama de Comunicação, Diagrama de Implantação, envio de cupons com QR Code, implantação em nuvem
+Peso dos commits durante a aula	40% da nota da sprint
+Este roteiro complementa o enunciado do Laboratório 05 e a Rubrica Lab05S01. Consulte o enunciado para os critérios completos de avaliação e prazos.
+
+Nota de transparência sobre uso de IA: em conformidade com a política de uso responsável de Inteligência Artificial da disciplina, informa-se que este roteiro foi produzido com apoio da ferramenta Claude, da empresa Anthropic, utilizada na geração e revisão de texto. O conteúdo foi revisado pelo professor antes da disponibilização aos alunos.
+
+1. Objetivo da Sprint
+Esta é a primeira (e, nesta release, também a penúltima) sprint do projeto. O grupo produz dois novos tipos de diagrama, o Diagrama de Comunicação e o Diagrama de Implantação, que complementam a modelagem já feita desde a Release 1. Além da modelagem, o grupo implementa o envio de cupons por email com QR Code único gerado automaticamente, e coloca a aplicação no ar, implantando-a na nuvem.
+
+A rubrica desta sprint distribui os 10,0 pontos assim:
+
+Critério	Peso
+Diagrama de Comunicação	1,0
+Diagrama de Implantação	1,0
+Envio de cupons por email com QR Code único	2,0
+Implantação da aplicação na nuvem (front-end e back-end)	2,0
+Histórico e volume de commits durante o horário da aula	4,0
+2. Pré-requisitos
+Release 2 (Lab04) concluída: envio de moedas, extrato, cadastro, listagem e troca de vantagens funcionando.
+Serviço de troca de vantagens (TrocaVantagemService, da Sprint 3 do Lab04) revisado pelo grupo, pois é nele que o QR Code será incluído.
+Conta criada nos serviços de implantação escolhidos (recomenda-se Vercel para o front-end e Render para o back-end; outros serviços equivalentes também são aceitos).
+3. Conceitos-chave
+3.1 Diagrama de Comunicação
+O Diagrama de Comunicação mostra a mesma informação de um Diagrama de Sequência (quais objetos trocam mensagens, e em que ordem, para realizar um caso de uso), mas organizada de outra forma: em vez de linhas de vida dispostas da esquerda para a direita ao longo do tempo, os objetos são posicionados livremente, ligados por linhas de associação, e a ordem das mensagens é indicada por numeração (1, 1.1, 1.1.1, e assim por diante, para mensagens aninhadas). É uma visão mais compacta, que enfatiza as relações estruturais entre os objetos envolvidos na interação.
+
+Elemento	Notação	Significado
+Objeto	object ":Nome" as X	Participante da interação
+Link entre objetos	A -- B : numero: mensagem	Associação pela qual uma mensagem é trocada
+Numeração aninhada	1, 1.1, 1.1.1	Ordem e profundidade das chamadas (uma mensagem 1.1 ocorre dentro do processamento da mensagem 1)
+3.2 Diagrama de Implantação
+O Diagrama de Implantação mostra a topologia física (ou, no caso de serviços em nuvem, lógica) de onde o sistema é executado: quais nós de hardware ou de infraestrutura existem (um navegador, um serviço de hospedagem, um banco de dados), quais artefatos de software rodam em cada nó, e como os nós se comunicam entre si.
+
+Elemento	Notação	Significado
+Nó	node "Nome" { ... }	Um ambiente de execução (servidor, serviço em nuvem, dispositivo)
+Artefato	artifact "Nome"	Um componente de software implantado dentro de um nó
+Banco de dados	database "Nome"	Um nó especializado para armazenamento
+Caminho de comunicação	A --> B : protocolo	Como os nós trocam dados entre si
+3.3 QR Code como identificador visual do cupom
+O código do cupom, já gerado desde a Release 2 para permitir a conferência da troca, agora ganha uma representação visual: um QR Code. O QR Code não substitui o código textual, apenas o representa de uma forma que pode ser escaneada por um celular no momento da troca presencial, agilizando a conferência pela empresa parceira. Bibliotecas como o ZXing (Java) geram a imagem do QR Code a partir de uma string, que pode então ser anexada ao email ou embutida como imagem.
+
+3.4 Implantação em nuvem
+Implantar a aplicação significa publicá-la em um ambiente acessível pela internet, em vez de rodá-la apenas na máquina de quem desenvolve. O enunciado sugere Vercel para o front-end (otimizado para aplicações estáticas e front-ends modernos) e Render para o back-end (adequado para aplicações Java/Spring Boot, incluindo banco de dados gerenciado). Outros serviços equivalentes (Railway, Heroku, Fly.io, entre outros) também atendem ao requisito, desde que a aplicação fique publicamente acessível.
+
+4. Passo a Passo
+Passo 1. Criar a branch da sprint
+Passo 2. Modelar o Diagrama de Comunicação do caso de uso "Trocar Vantagem com QR Code"
+image.png
+Passo 3. Modelar o Diagrama de Implantação do sistema
+image.png
+
+Passo 4. Commitar os dois diagramas
+Passo 5. Adicionar a dependência de geração de QR Code
+Passo 6. Implementar o gerador de QR Code
+Passo 7. Integrar o QR Code ao serviço de troca de vantagens
+Passo 8. Anexar o QR Code ao email do cupom
+Passo 9. Commitar a implementação do QR Code
+Passo 10. Testar manualmente a geração do QR Code
+Passo 11. Preparar o ambiente para implantação
+Passo 12. Implantar o back-end no Render (ou serviço equivalente)
+Passo 13. Implantar o front-end no Vercel (ou serviço equivalente)
+Passo 14. Testar o sistema em produção
+Passo 15. Commitar os arquivos de configuração de implantação
+Passo 16. Abrir o Pull Request da sprint
+5. Commits Durante a Aula (40% da nota desta sprint)
+Este é o critério de maior peso da rubrica desta sprint. Ele avalia o histórico do repositório GitHub do grupo, verificando se os commits foram feitos durante o horário da aula (segundas-feiras, das 10h40 às 12h20).
+
+Separem os commits por entrega: diagramas, geração de QR Code, integração ao email, configuração de implantação são, no mínimo, quatro commits distintos.
+A implantação em si (clicar em "deploy" no painel do serviço de hospedagem) não gera commit, mas os arquivos de configuração necessários para ela devem ser commitados durante a aula.
+git push regular ao longo da aula, não apenas ao final.
+6. Erros Comuns e Dicas
+Confundir Diagrama de Comunicação com Diagrama de Sequência. Embora representem a mesma interação, a notação é diferente: no de Comunicação, a ordem é dada por numeração, não pela posição vertical.
+QR Code gerado com um conteúdo diferente do código enviado nos emails. O QR Code deve codificar exatamente o mesmo código textual usado na conferência presencial, não um valor novo.
+Deixar credenciais reais de produção no repositório. Usem sempre as variáveis de ambiente do próprio serviço de hospedagem, nunca um arquivo de configuração versionado com senhas reais.
+Testar apenas localmente, sem verificar o ambiente implantado. Um sistema que funciona na máquina do grupo mas não responde publicamente não atende ao critério de implantação.
+Deixar a implantação para a última hora. Problemas de configuração em serviços de nuvem costumam demorar para ser diagnosticados; comecem esse passo com antecedência dentro da sprint.
+7. Checklist Final
+Critério da rubrica	Peso
+Diagrama de Comunicação	1,0
+Diagrama de Implantação	1,0
+Envio de cupons por email com QR Code único	2,0
+Implantação da aplicação na nuvem (front-end e back-end)	2,0
+Histórico e volume de commits durante o horário da aula	4,0
