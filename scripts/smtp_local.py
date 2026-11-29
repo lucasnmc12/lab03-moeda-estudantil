@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Capturador SMTP local de demonstração. Não encaminha emails à internet."""
 import html
+import base64
 import socketserver
 import threading
 from datetime import datetime
@@ -57,7 +58,13 @@ class Caixa(BaseHTTPRequestHandler):
             corpo_email = mensagem.get_body(preferencelist=('plain',)) or mensagem
             partes.append('<article><h2>' + html.escape(str(mensagem.get('Subject', 'Mensagem'))) + '</h2>')
             partes.append('<p>Para: ' + html.escape(str(mensagem.get('To', ''))) + '<br>Data: ' + html.escape(str(mensagem.get('Date', ''))) + '</p>')
-            partes.append('<pre>' + html.escape(str(corpo_email.get_content())) + '</pre></article>')
+            partes.append('<pre>' + html.escape(str(corpo_email.get_content())) + '</pre>')
+            for anexo in mensagem.iter_attachments():
+                if anexo.get_content_type() == 'image/png':
+                    imagem = base64.b64encode(anexo.get_payload(decode=True)).decode('ascii')
+                    partes.append('<p>' + html.escape(anexo.get_filename() or 'QR Code') + '</p>')
+                    partes.append('<img width="320" height="320" alt="QR Code do cupom" src="data:image/png;base64,' + imagem + '">')
+            partes.append('</article>')
         partes.append('</html>')
         corpo = ''.join(partes).encode()
         self.send_response(200)

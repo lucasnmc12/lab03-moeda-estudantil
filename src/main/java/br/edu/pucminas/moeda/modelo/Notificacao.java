@@ -18,6 +18,7 @@ public class Notificacao {
     public String getDestinatario() { return destinatario; }
     public String getAssunto() { return assunto; }
     public String getTexto() { return texto; }
+    public Transacao getTransacao() { return transacao; }
     public LocalDateTime getEnviadaEm() { return enviadaEm; }
     public int getTentativas() { return tentativas; }
     public void registrarEnvio() { tentativas++; enviadaEm=LocalDateTime.now(); }

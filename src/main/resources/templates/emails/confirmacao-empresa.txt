@@ -6,6 +6,8 @@ Olá, [(${empresa})]!
 Custo: [(${quantidade})] moedas
 Cupom: [(${codigo})]
 
+O QR Code anexado representa este mesmo código para leitura e conferência presencial.
+
 O aluno recebeu este mesmo código. Confira o código apresentado presencialmente e confirme a utilização na página Conferir cupons, após entregar a vantagem.
 Cada cupom pode ser confirmado uma única vez.
 

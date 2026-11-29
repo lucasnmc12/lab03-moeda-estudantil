@@ -62,14 +62,32 @@ class NotificacaoSmtpTest extends BaseIntegracao {
                 var conferencia=decodificadas.stream().filter(m->{try{return m.getSubject().equals("Cupom emitido para conferência");}catch(Exception e){throw new RuntimeException(e);}}).findFirst().orElseThrow();
                 assertEquals(ana.getEmail(),((jakarta.mail.internet.InternetAddress)cupom.getAllRecipients()[0]).getAddress());
                 assertEquals(parceiro.getEmail(),((jakarta.mail.internet.InternetAddress)conferencia.getAllRecipients()[0]).getAddress());
-                assertTrue(cupom.getContent().toString().contains("Você trocou 20 moedas"));
-                assertTrue(conferencia.getContent().toString().contains("Ana resgatou a vantagem"));
-                assertTrue(cupom.getContent().toString().contains(troca.getCodigo()));
-                assertTrue(conferencia.getContent().toString().contains(troca.getCodigo()));
+                conferirCupom(cupom,"Você trocou 20 moedas",troca.getCodigo());
+                conferirCupom(conferencia,"Ana resgatou a vantagem",troca.getCodigo());
                 assertTrue(notificacoes.findAll().stream().allMatch(n->n.getEnviadaEm()!=null && n.getTentativas()==2));
                 entrega.entregarPendentes();assertEquals(4,notificacoes.count());
             } finally { pool.shutdownNow(); }
         } finally { sender.setPort(portaOriginal);sender.setHost(hostOriginal); }
+    }
+    private void conferirCupom(jakarta.mail.internet.MimeMessage email,String texto,String codigo) throws Exception {
+        assertTrue(email.isMimeType("multipart/*"));
+        var partes=(jakarta.mail.Multipart)email.getContent();
+        var textos=new ArrayList<String>();var anexos=new ArrayList<byte[]>();
+        coletar(partes,textos,anexos);
+        assertTrue(textos.stream().anyMatch(t->t.contains(texto) && t.contains(codigo)));
+        assertEquals(1,anexos.size());
+        assertEquals(codigo,GeradorQrCodeTest.ler(anexos.getFirst()));
+    }
+    private void coletar(jakarta.mail.Multipart partes,List<String> textos,List<byte[]> anexos) throws Exception {
+        for (int i=0;i<partes.getCount();i++) {
+            var parte=partes.getBodyPart(i);
+            if (parte.isMimeType("multipart/*")) coletar((jakarta.mail.Multipart)parte.getContent(),textos,anexos);
+            else if (parte.isMimeType("text/plain")) textos.add((String)parte.getContent());
+            else if (parte.isMimeType("image/png")) {
+                assertEquals(jakarta.mail.Part.ATTACHMENT,parte.getDisposition());
+                try(var entrada=parte.getInputStream()) { anexos.add(entrada.readAllBytes()); }
+            }
+        }
     }
     @Test void smtpIndisponivelMantemMensagemPendenteSemRepetirDebito() throws Exception {
         int portaOriginal=sender.getPort();String hostOriginal=sender.getHost();

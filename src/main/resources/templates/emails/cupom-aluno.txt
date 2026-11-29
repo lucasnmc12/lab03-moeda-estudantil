@@ -6,6 +6,8 @@ Você trocou [(${quantidade})] moedas pela vantagem:
 Empresa parceira: [(${empresa})]
 Cupom: [(${codigo})]
 
+O QR Code anexado representa este mesmo código. Você pode apresentar a imagem ou o código textual.
+
 O valor já foi descontado do seu saldo. Apresente este código à empresa na troca presencial.
 A empresa recebeu o mesmo código para conferir e confirmar a utilização uma única vez.
 Consulte seus cupons e seu extrato no sistema.
