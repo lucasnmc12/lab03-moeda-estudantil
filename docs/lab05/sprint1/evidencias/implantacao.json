@@ -1,0 +1,23 @@
+{
+  "projeto": "moeda-estudantil-lab05",
+  "projectId": "05d016e7-b7a2-4f18-950e-4b4be56dfc6f",
+  "environmentId": "e481f2ce-76f9-49c3-a160-4f3875161ea4",
+  "ambiente": "production",
+  "regiao": "us-east4-eqdc4a",
+  "url": "https://web-production-b339710f.up.railway.app",
+  "mailpitPublico": true,
+  "testeFuncionalPublico": "PASS; autorizado pelo usuário e executado com dados fictícios",
+  "web": {
+    "serviceId": "b05a572a-2dd7-4042-8f0f-85a9490355cd",
+    "deploymentId": "6e4c4122-49f6-4022-8610-a38471635fac",
+    "status": "SUCCESS"
+  },
+  "mailpit": {
+    "serviceId": "e076f732-2a96-4d5a-9d8b-89894ee74b58",
+    "deploymentId": "ded14aae-bd29-4b59-82f9-e8c3f0517b08",
+    "status": "SUCCESS"
+  },
+  "http": 200,
+  "caixa": "https://mailpit-production-91270e94.up.railway.app",
+  "reinicioRemoto": "PASS"
+}

@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+dados
+target
+.build
+.mvn
+.railway
+docs
+scripts
+!scripts/iniciar-container.sh
+__pycache__
+*.log
+*.eml

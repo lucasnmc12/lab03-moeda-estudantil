@@ -1,0 +1,52 @@
+@startuml
+title Lab05S01 — Implantação na Railway — 29/11/2026\nAplicação pública e caixa Mailpit protegida
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam backgroundColor #FFFFFF
+
+node "Dispositivo do usuário" {
+  artifact "Navegador\nHTML, CSS e formulários" as browser
+}
+cloud "Railway — projeto: moeda-estudantil-lab05\nAmbiente: production\nRegião: us-east4-eqdc4a (Virginia)" {
+  node "Proxy de entrada HTTPS" as proxy
+  node "Serviço web — uma réplica\nContainer Docker / Java 21" as web {
+    artifact "app.jar\nSpring MVC + Thymeleaf + Security\nServiços + JPA + Flyway\nWorker SMTP + ZXing" as app
+  }
+  node "Volume persistente do serviço web\nMontagem: /app/dados" {
+    database "H2 em arquivo\nmoeda.mv.db" as db
+  }
+  node "Serviço Mailpit\nCaixa SMTP de demonstração" as mail {
+    artifact "Recepção SMTP privada :1025\nInterface web protegida :8025" as smtp
+  }
+  node "Volume persistente do Mailpit\nMontagem: /data" {
+    database "Mensagens de demonstração\nmailpit.db" as emails
+  }
+}
+browser --> proxy : HTTPS :443\nsessão + CSRF
+proxy --> web : HTTP :PORT\nrede interna / cabeçalhos do proxy
+proxy --> smtp : HTTP :8025\ncaixa HTTPS + autenticação básica
+app --> db : JDBC H2\nacesso ao arquivo no volume
+app --> smtp : SMTP :1025\nrede privada Railway\nsem encaminhamento externo
+smtp --> emails : armazenamento local no volume
+note bottom of web
+  Front-end e back-end pertencem ao mesmo JAR.
+  Não é necessário um segundo serviço na Vercel.
+  Flyway executa na inicialização; arquivo H2 persiste
+  entre reinícios se o volume estiver montado.
+  Uma réplica: H2 em arquivo não é banco distribuído.
+end note
+note bottom of mail
+  Mailpit é uma caixa de testes, não entrega à internet.
+  Interface web pública HTTPS, com autenticação básica.
+  SMTP fica privado; credenciais da UI ficam nas variáveis.
+  Para entrega externa futura: SMTP autenticado + STARTTLS.
+end note
+legend bottom
+  Projeto: 05d016e7-b7a2-4f18-950e-4b4be56dfc6f / production.
+  Aplicação: https://web-production-b339710f.up.railway.app
+  Caixa: https://mailpit-production-91270e94.up.railway.app
+  Fluxo público e persistência após reinício verificados com dados fictícios autorizados.
+endlegend
+@enduml

@@ -16,8 +16,14 @@
     <description>Laboratório 03 de Desenvolvimento de Software</description>
     <properties>
         <java.version>21</java.version>
+        <zxing.version>3.5.4</zxing.version>
     </properties>
     <dependencies>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>${zxing.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>

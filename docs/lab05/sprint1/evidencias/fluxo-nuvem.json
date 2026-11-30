@@ -1,0 +1,29 @@
+{
+  "http": {
+    "status": "PASS",
+    "url": "https://web-production-b339710f.up.railway.app",
+    "saldoFinalAluno": 80,
+    "cupom": "ab847587-bc21-49e5-94c9-fa9d09776587",
+    "confirmacaoUnica": true,
+    "saldoInsuficienteRejeitado": true
+  },
+  "emails": {
+    "status": "PASS",
+    "caixa": "https://mailpit-production-91270e94.up.railway.app",
+    "acessoAnonimo": 401,
+    "acessoAutenticado": 200,
+    "emailsCupom": 2,
+    "qrDecodificados": [
+      "ab847587-bc21-49e5-94c9-fa9d09776587",
+      "ab847587-bc21-49e5-94c9-fa9d09776587"
+    ],
+    "mesmoCodigoTextual": true
+  },
+  "persistencia": {
+    "status": "PASS",
+    "reinicioRemoto": true,
+    "saldoAluno": 80,
+    "cupomPreservado": true,
+    "usoPreservado": true
+  }
+}

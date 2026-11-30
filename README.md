@@ -8,7 +8,7 @@ Projeto iniciado na Release 1 do Laboratório 03 e continuado na **Release 2 do 
 
 ## Continuação — Laboratório 05, Sprint 1
 
-A [primeira etapa da Lab05S01](docs/lab05/sprint1/README.md) entrega o **Diagrama de Comunicação da troca de vantagem com QR Code**, com fonte PlantUML, SVG, PNG e referências ao código. A geração do QR Code, o email com anexo, o Diagrama de Implantação e a publicação em nuvem permanecem pendentes. O modelo diferencia o resgate existente das interações propostas para a Release 3.
+A [Lab05S01](docs/lab05/sprint1/README.md) inclui **QR Code nos emails de cupom**, diagramas de Comunicação e Implantação e configuração Docker/Railway. Os dois destinatários recebem um PNG que representa o mesmo código persistido da troca. Foram aprovados 40 testes e um fluxo HTTP com SMTP local. A aplicação está [publicada na Railway](https://web-production-b339710f.up.railway.app), com HTTPS e fluxo completo verificados, incluindo os QR Codes nos emails e persistência após reinício. Consulte a [verificação](docs/lab05/sprint1/VERIFICACAO.md) e o [roteiro de implantação](docs/lab05/sprint1/IMPLANTACAO.md).
 
 ## Continuação — Laboratório 04, Sprint 1
 
@@ -41,7 +41,7 @@ Implementação local verificada. Os artefatos das três sprints estão organiza
 - Envio de moedas com motivo obrigatório, saldo suficiente e emails distintos de confirmação ao professor e recebimento ao aluno.
 - Extrato privado de professor e aluno com saldo e movimentações.
 - Vantagens com descrição, foto PNG/JPEG de até 2 MB e custo positivo.
-- Resgate com débito de saldo, cupom de código único e email equivalente ao aluno e ao parceiro.
+- Resgate com débito de saldo, cupom único e emails distintos para aluno e parceiro, ambos com QR Code PNG do mesmo código.
 - Conferência e confirmação única do cupom pelo parceiro dono.
 
 ## Tecnologias utilizadas
@@ -121,7 +121,7 @@ Os dados sobrevivem ao reinício em `dados/moeda.mv.db`. Flyway aplica a migraç
 java -jar target/moeda-estudantil-0.0.1-SNAPSHOT.jar --spring.profiles.active=demo
 ```
 
-Para publicação real, configurar HTTPS, banco/backup adequados e SMTP do provedor. Não houve deploy nem teste de entrega a provedores externos nesta execução.
+Para publicação real, configurar HTTPS, banco/backup adequados e SMTP do provedor. Na Lab05S01, a aplicação foi implantada na Railway com volume persistente. A caixa Mailpit de demonstração tem interface HTTPS protegida por autenticação; seu SMTP é privado e não encaminha emails para provedores externos.
 
 ## Estrutura de pastas
 
@@ -156,7 +156,7 @@ Imagens de uma execução local com dados fictícios. O professor enviou 120 moe
 ./mvnw clean verify
 ```
 
-36 testes na branch `lab04-sprint3` cobrem CRUDs completos, entradas inválidas, duplicidade, login dos três perfis, acesso cruzado, conta desativada, CSRF, saldo, créditos semestrais, envios/resgates concorrentes, extratos com recebimentos e resgates em ordem decrescente e isolamento entre professores, cupom único, rollback do resgate quando o segundo template falha, ciclo completo com login, migração, persistência em arquivo e entrega SMTP local. Os testes usam dados e dependências locais isolados. [Resultados da Release 1](docs/BUILD.md) e [verificação da Lab04S01](docs/lab04/sprint1/VERIFICACAO.md).
+40 testes na continuação `lab05-sprint1` cobrem CRUDs completos, entradas inválidas, duplicidade, login dos três perfis, acesso cruzado, conta desativada, CSRF, saldo, créditos semestrais, envios/resgates concorrentes, extratos com recebimentos e resgates em ordem decrescente e isolamento entre professores, cupom único, rollback do resgate quando o segundo template falha, ciclo completo com login, migração, persistência em arquivo e entrega SMTP local, incluindo leitura dos QR Codes anexados, falha de geração e perfil de produção com credenciais configuráveis. Os testes usam dados e dependências locais isolados. [Resultados da Release 1](docs/BUILD.md) e [verificação da Lab04S01](docs/lab04/sprint1/VERIFICACAO.md).
 
 ## Apresentações
 

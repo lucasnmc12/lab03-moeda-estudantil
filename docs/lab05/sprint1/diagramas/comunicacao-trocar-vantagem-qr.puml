@@ -1,6 +1,6 @@
 @startuml
 allowmixing
-title Lab05S01 — Comunicação: trocar vantagem com QR Code\nModelo proposto para a Release 3, apoiado no resgate da Release 2
+title Lab05S01 — Comunicação: trocar vantagem com QR Code\nRelease 3 — resgate transacional e entrega assíncrona com anexo
 left to right direction
 skinparam shadowing false
 skinparam backgroundColor #FFFFFF
@@ -25,7 +25,7 @@ object ":EmailReconhecimento" as E
 object ":NotificacaoRepository" as N
 object ":RotinasConfig" as J
 object ":NotificacaoService" as W
-object ":GeradorQrCode\n«planejado»" as Q #FFF0D6
+object ":GeradorQrCode" as Q
 object ":JavaMailSender" as M
 
 Aluno --> C : 1: POST /vantagens/{id}/resgatar\n(sessão autenticada e CSRF válido)
@@ -40,9 +40,9 @@ S --> N : 1.1.8: save(notificação do aluno)\n1.1.10: save(notificação da emp
 
 J --> W : 2: entregarPendentes()\n(após commit; execução independente)
 W --> N : 2.1: findTop20ByEnviadaEmIsNullOrderByTentativasAscIdAsc()\n2.2: bloquear(id) e verificar se já enviada
-W -[#B87916]-> T : 2.3: obter código da troca associada à notificação\n«acesso à transação planejado»
-W -[#B87916]-> Q : 2.4: gerarPng(codigo)\n«operação planejada para emails de cupom»
-W -[#B87916]-> M : 2.5: send(MimeMessage)\ntexto existente + PNG do QR Code anexado\n«substituição planejada do envio SimpleMailMessage»
+W --> T : 2.3: getCodigo() da TrocaVantagem\nobtida por mensagem.getTransacao()
+W --> Q : 2.4: gerarPng(codigo)
+W --> M : 2.5: send(MimeMessage)\ntexto existente + PNG do QR Code anexado
 
 note bottom of S
   1.1 é transacional: débito, troca e duas notificações
@@ -64,14 +64,14 @@ note bottom of W
   Após envio: registrarEnvio(); falha SMTP: registrarFalha().
   Persistência por dirty checking na transação do worker.
   Falha não refaz o resgate; notificação permanece pendente.
-  No modelo proposto, falha ao gerar QR também deve
-  manter a pendência, sem enviar cupom sem imagem.
+  Falha ao gerar QR também mantém a pendência,
+  sem enviar cupom sem imagem.
 end note
 
 legend bottom
   Diagrama de comunicação: objetos conectados e mensagens numeradas; sem linhas de vida.
   1.1.x ocorre dentro de resgatar(); 2.x ocorre dentro de entregarPendentes().
-  Setas verdes: interações existentes. Setas laranja e «planejado»: alterações ainda não implementadas.
+  Mensagens do resgate e da entrega de emails implementadas. Outros tipos de notificação continuam sem QR Code.
   Retornos foram resumidos nas notas. Leitura/uso presencial do cupom é outro caso de uso.
 endlegend
 @enduml

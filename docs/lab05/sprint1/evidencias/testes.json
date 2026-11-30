@@ -1,0 +1,99 @@
+{
+  "tests": 40,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "comando": "./mvnw clean verify; Dockerfile: mvn -B verify",
+  "suites": [
+    {
+      "nome": "br.edu.pucminas.moeda.PersistenciaTest",
+      "testes": 1,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.CadastroMvcTest",
+      "testes": 4,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.NotificacaoSmtpTest",
+      "testes": 2,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.CadastroAcessoTest",
+      "testes": 2,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.MoedaAtomicidadeTest",
+      "testes": 1,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.MoedaSprint1MvcTest",
+      "testes": 3,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.NotificacaoQrCodeTest",
+      "testes": 1,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.MoedaServiceTest",
+      "testes": 5,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.SegurancaTest",
+      "testes": 5,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.TrocaSprint3MvcTest",
+      "testes": 3,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.VantagemTest",
+      "testes": 7,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.ProducaoConfigTest",
+      "testes": 1,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.ExtratoMvcTest",
+      "testes": 2,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.TrocaAtomicidadeTest",
+      "testes": 1,
+      "falhas": 0,
+      "erros": 0
+    },
+    {
+      "nome": "br.edu.pucminas.moeda.GeradorQrCodeTest",
+      "testes": 2,
+      "falhas": 0,
+      "erros": 0
+    }
+  ]
+}

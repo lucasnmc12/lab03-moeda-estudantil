@@ -1,0 +1,12 @@
+{
+  "caixaExibeQr": true,
+  "qrAnexadoNosDoisEmails": true,
+  "status": "PASS",
+  "verificacao": "HTTP real com sessão, H2 temporário e SMTP local",
+  "emails": 4,
+  "emailsCupom": 2,
+  "saldoFinalAluno": 80,
+  "cupom": "a34d9f43-f876-4662-9fda-87accc13c074",
+  "confirmacaoUnica": true,
+  "saldoInsuficienteRejeitado": true
+}
