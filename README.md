@@ -10,6 +10,8 @@ Projeto iniciado na Release 1 do Laboratório 03 e continuado na **Release 2 do 
 
 A [Lab05S01](docs/lab05/sprint1/README.md) inclui **QR Code nos emails de cupom**, diagramas de Comunicação e Implantação e configuração Docker/Railway. Os dois destinatários recebem um PNG que representa o mesmo código persistido da troca. Foram aprovados 40 testes e um fluxo HTTP com SMTP local. A aplicação está [publicada na Railway](https://web-production-b339710f.up.railway.app), com HTTPS e fluxo completo verificados, incluindo os QR Codes nos emails e persistência após reinício. Consulte a [verificação](docs/lab05/sprint1/VERIFICACAO.md) e o [roteiro de implantação](docs/lab05/sprint1/IMPLANTACAO.md).
 
+A [Lab05S02 — relatório de análise crítica](docs/lab05/sprint2/RELATORIO-ANALISE-CRITICA.md) documenta a avaliação do StudentCoin de outro grupo, as três refatorações entregues em PRs independentes e os testes realizados. Essas contribuições pertencem ao projeto avaliado; não alteram o sistema hospedado deste repositório.
+
 ## Continuação — Laboratório 04, Sprint 1
 
 Envio de moedas e extratos foram reaproveitados da Release 1. Esta sprint acrescenta **dois templates de email em arquivos separados**: confirmação de envio para o professor e aviso de recebimento para o aluno. As duas notificações são persistidas junto à movimentação e enviadas pelo worker SMTP existente. A mensagem do formulário e o diagrama de componentes foram atualizados.

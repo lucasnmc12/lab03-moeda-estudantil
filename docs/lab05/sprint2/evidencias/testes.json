@@ -1,0 +1,114 @@
+{
+  "data": "2026-12-06",
+  "fuso": "America/Sao_Paulo",
+  "base_original": "2cf2adf0fb07257a2fd21ec1ee4c8f6b92b7c3e8",
+  "verificacoes": [
+    {
+      "etapa": "caracterizacao-antes",
+      "testes": 16,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 0,
+      "resultado": "PASS",
+      "log": "caracterizacao-antes.log"
+    },
+    {
+      "etapa": "baseline-configurado",
+      "testes": 17,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 0,
+      "resultado": "PASS",
+      "log": "baseline-configurado.log"
+    },
+    {
+      "etapa": "pr1-login",
+      "testes": 7,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 0,
+      "resultado": "PASS",
+      "log": "pr1-login.log"
+    },
+    {
+      "etapa": "pr2-resgate",
+      "testes": 7,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 0,
+      "resultado": "PASS",
+      "log": "pr2-resgate.log"
+    },
+    {
+      "etapa": "pr3-smtp",
+      "testes": 5,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 0,
+      "resultado": "PASS",
+      "log": "pr3-smtp.log"
+    },
+    {
+      "etapa": "integracao",
+      "testes": 17,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 0,
+      "resultado": "PASS",
+      "log": "integracao.log"
+    }
+  ],
+  "http_smtp": [
+    {
+      "run": "e75696fc",
+      "base": "local",
+      "resultado": "PASS",
+      "logins": 3,
+      "login_invalido": 401,
+      "saldo_insuficiente": 400,
+      "saldo_final": 80,
+      "emails_smtp": 3,
+      "emails_com_codigo": 2,
+      "codigo": "45D3D794",
+      "resposta_login_contem_senha": true,
+      "qr_recebido_decodificado": "45D3D794",
+      "png_sha256": "868507414e6a4664600cf82b7fec4cc076351645385f6cd5969de3ea3893efb7",
+      "etapa": "antes"
+    },
+    {
+      "run": "bd52127b",
+      "base": "local",
+      "resultado": "PASS",
+      "logins": 3,
+      "login_invalido": 401,
+      "saldo_insuficiente": 400,
+      "saldo_final": 80,
+      "emails_smtp": 3,
+      "emails_com_codigo": 2,
+      "codigo": "04B404D6",
+      "resposta_login_contem_senha": true,
+      "qr_recebido_decodificado": "04B404D6",
+      "png_sha256": "5aa140041d93cafc04b1eb7475a2305d93eea9b871c538c142598d2ca5ce3b13",
+      "etapa": "depois"
+    }
+  ],
+  "limites": [
+    "MIME unitário com sender simulado; SMTP real comprovado no ciclo HTTP com Mailpit local.",
+    "Sem medição percentual de cobertura.",
+    "Falhas originais do frontend permanecem; nenhuma alteração no frontend.",
+    "Sem merge ou deploy das contribuições."
+  ],
+  "baseline_sem_configuracao": {
+    "antes": {
+      "testes": 1,
+      "erros": 1
+    },
+    "depois": {
+      "testes": 17,
+      "erros": 1
+    },
+    "mesmo_caso": "student_coinApplicationTests.contextLoads",
+    "mesma_causa": "Failed to determine a suitable driver class",
+    "novos_casos_com_erro": []
+  }
+}
