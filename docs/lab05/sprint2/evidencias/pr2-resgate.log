@@ -1,0 +1,6 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.218 s -- in br.pucminas.student_coin.student_coinApplicationTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.864 s -- in br.pucminas.student_coin.service.NegocioServiceResgateTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  13.837 s
+[INFO] Finished at: 2026-12-06T17:04:30-03:00

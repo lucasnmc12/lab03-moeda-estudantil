@@ -1,0 +1,84 @@
+{
+  "consultado_em": "2026-12-06",
+  "projeto": "arthur-am/lab03_sistema_moeda_estudantil",
+  "prs": [
+    {
+      "number": 1,
+      "url": "https://github.com/arthur-am/lab03_sistema_moeda_estudantil/pull/1",
+      "state": "OPEN",
+      "title": "Extrai a construção da resposta de login",
+      "baseRefName": "main",
+      "headRefName": "refactor/resposta-login",
+      "files": [
+        {
+          "path": "Codigo/backend/src/main/java/br/pucminas/student_coin/controller/LoginController.java",
+          "additions": 11,
+          "deletions": 12,
+          "changeType": "MODIFIED"
+        },
+        {
+          "path": "Codigo/backend/src/test/java/br/pucminas/student_coin/controller/LoginControllerTest.java",
+          "additions": 78,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "commit": "446ebb15295376aee149e1740d14c22b1b59a027",
+      "horario_commit_utc": "2026-12-06T20:03:53Z",
+      "comentarios": 0,
+      "reviews": 0
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/arthur-am/lab03_sistema_moeda_estudantil/pull/2",
+      "state": "OPEN",
+      "title": "Extrai a montagem dos emails de resgate",
+      "baseRefName": "main",
+      "headRefName": "refactor/textos-email-resgate",
+      "files": [
+        {
+          "path": "Codigo/backend/src/main/java/br/pucminas/student_coin/service/NegocioService.java",
+          "additions": 33,
+          "deletions": 24,
+          "changeType": "MODIFIED"
+        },
+        {
+          "path": "Codigo/backend/src/test/java/br/pucminas/student_coin/service/NegocioServiceResgateTest.java",
+          "additions": 102,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "commit": "b65aff9c694cd948038abf8179f05c181cf1dbdf",
+      "horario_commit_utc": "2026-12-06T20:04:44Z",
+      "comentarios": 0,
+      "reviews": 0
+    },
+    {
+      "number": 3,
+      "url": "https://github.com/arthur-am/lab03_sistema_moeda_estudantil/pull/3",
+      "state": "OPEN",
+      "title": "Extrai a preparação comum das mensagens SMTP",
+      "baseRefName": "main",
+      "headRefName": "refactor/preparacao-smtp",
+      "files": [
+        {
+          "path": "Codigo/backend/src/main/java/br/pucminas/student_coin/service/SmtpEmailService.java",
+          "additions": 14,
+          "deletions": 10,
+          "changeType": "MODIFIED"
+        },
+        {
+          "path": "Codigo/backend/src/test/java/br/pucminas/student_coin/service/SmtpEmailServiceTest.java",
+          "additions": 71,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "commit": "cdda7c35a6f528cc5561a0228bd7ce7ccfad95e1",
+      "horario_commit_utc": "2026-12-06T20:05:32Z",
+      "comentarios": 0,
+      "reviews": 0
+    }
+  ]
+}

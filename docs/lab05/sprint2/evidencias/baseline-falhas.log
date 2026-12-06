@@ -1,0 +1,12 @@
+Baseline original (antes das alterações):
+- Maven sem perfil/banco: student_coinApplicationTests.contextLoads: erro ao carregar contexto; Failed to determine a suitable driver class.
+- npm ci --ignore-scripts: EUSAGE; Missing: yaml@2.9.1 from lock file.
+- Instalação alternativa: npm install --package-lock=false --ignore-scripts --no-audit --no-fund; concluída sem alterar o lockfile.
+- CI=true npm test -- --watchAll=false: App.test.js não carrega; Cannot find module 'react-router/dom' from 'node_modules/react-router-dom/dist/index.js'; 1 suíte falhou, 0 testes executados.
+- REACT_APP_API_URL=http://localhost:18049/api npm run build: Failed to compile; Environment key "jest/globals" is unknown.
+
+Os arquivos do frontend são idênticos à base original nas três contribuições. Não foram modificados lockfile, configuração ESLint ou teste existente para mascarar essas falhas.
+
+Comparação final, três mudanças combinadas apenas localmente:
+- Maven sem perfil/banco: 17 testes, 16 aprovados e 1 erro no mesmo student_coinApplicationTests.contextLoads, com a mesma causa de datasource/driver.
+- Nenhum caso novo com falha ou erro em comparação ao baseline. Com PostgreSQL e perfil configurados, os 17 passaram.
